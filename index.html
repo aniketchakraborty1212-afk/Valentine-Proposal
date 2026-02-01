@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  font-family:'Comic Sans MS', cursive;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+/* Card */
+.container{
+  background:rgba(255,255,255,0.9);
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+  max-width:90%;
+  z-index:2;
+}
+
+h1{color:#e91e63;}
+
+img{
+  width:240px;
+  max-width:90%;
+  border-radius:15px;
+  margin:15px 0;
+}
+
+/* Buttons */
+button{
+  font-size:18px;
+  padding:10px 22px;
+  border-radius:25px;
+  border:none;
+  cursor:pointer;
+  margin:10px;
+}
+
+#yesBtn{
+  background:#e91e63;
+  color:white;
+}
+
+#noBtn{
+  background:#9e9e9e;
+  color:white;
+  position:absolute;
+}
+
+#result{display:none;}
+
+/* Floating hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:22px;
+  color:#e91e63;
+  animation:floatUp linear forwards;
+  pointer-events:none;
+}
+
+@keyframes floatUp{
+  to{
+    transform:translateY(-100vh) scale(1.6);
+    opacity:0;
+  }
+}
+
+/* Fireworks */
+.firework{
+  position:fixed;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+  to{
+    box-shadow:
+      0 -60px #ff1744,
+      52px -30px #ff9100,
+      52px 30px #ffea00,
+      0 60px #00e5ff,
+      -52px 30px #69f0ae,
+      -52px -30px #e040fb;
+    opacity:0;
+  }
+}
+
+/* Mobile tweaks */
+@media(max-width:600px){
+  h1{font-size:22px;}
+  img{width:200px;}
+  button{font-size:16px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Proposal -->
+<div class="container" id="proposal">
+  <h1>Will you go out with me? 💕</h1>
+  <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExYTVoMnh1OXF1aHZoajY1c2cxM2htcndnZXdyZmRiaWNlaHZrZ2F2eiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/1wmOyZYoGzz003R03Y/giphy.gif">
+  <div>
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO 🙃</button>
+  </div>
+</div>
+
+<!-- Accepted -->
+<div class="container" id="result">
+  <h1>I knew you would accept 😘💘</h1>
+  <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExMG02d3hyYTBjaTA1c3h4OGR4cHVkOG11Nng2N3ZmY2w4MmJnb242ciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/enrq327a3sMIJAS5jA/giphy.gif">
+</div>
+
+<!-- Romantic Music -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8f3c1a2.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+const proposal=document.getElementById("proposal");
+const result=document.getElementById("result");
+const music=document.getElementById("bgMusic");
+
+/* YES click */
+yesBtn.addEventListener("click", () => {
+  proposal.style.display = "none";
+  result.style.display = "block";
+
+  music.volume = 0.5;          // ensure audible
+  music.currentTime = 0;       // reset
+  music.play().catch(err => {
+    console.log("Audio blocked:", err);
+  });
+
+  startFireworks();
+});
+
+/* NO button escape (mouse + touch) */
+function moveNo(){
+  const x=Math.random()*(window.innerWidth-noBtn.offsetWidth-20);
+  const y=Math.random()*(window.innerHeight-noBtn.offsetHeight-20);
+  noBtn.style.left=x+"px";
+  noBtn.style.top=y+"px";
+}
+noBtn.addEventListener("mouseover",moveNo);
+noBtn.addEventListener("touchstart",moveNo);
+
+/* Floating hearts */
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="💖";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(3+Math.random()*3)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},300);
+
+/* Fireworks after YES */
+function startFireworks(){
+  const fw=setInterval(()=>{
+    const f=document.createElement("div");
+    f.className="firework";
+    f.style.left=Math.random()*window.innerWidth+"px";
+    f.style.top=Math.random()*window.innerHeight+"px";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1000);
+  },300);
+  setTimeout(()=>clearInterval(fw),5000);
+}
+</script>
+
+</body>
+</html>
